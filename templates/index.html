@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Knowledge Assistant — Second-Brain RAG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/vault.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PKA</div>
+        <div>
+          <h1>Personal Knowledge Assistant</h1>
+          <p>Vector-Indexed Second Brain over SQuAD Knowledge + Live Note Ingestion · 3D Knowledge Graph</p>
+        </div>
+      </div>
+      <button id="themeBtn" type="button">Theme</button>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Indexed Knowledge Passages</div>
+        <div class="kpi-val" id="kpiPass">—</div>
+        <div class="kpi-sub">stanfordu/stanford-question-answering-dataset</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Retrieval Recall@5</div>
+        <div class="kpi-val" id="kpiRec">—</div>
+        <div class="kpi-sub">Evaluated on 200 SQuAD dev queries</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Vector Vocabulary</div>
+        <div class="kpi-val" id="kpiVocab">—</div>
+        <div class="kpi-sub">TF-IDF + 48D SVD hybrid</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Personal Notes Added</div>
+        <div class="kpi-val" id="kpiNotes">0</div>
+        <div class="kpi-sub">Live-indexed in memory</div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <aside class="panel">
+        <div class="panel-head"><h2 class="panel-title">Add Personal Note</h2></div>
+        <form id="noteForm">
+          <input id="noteTitle" class="input" type="text" placeholder="Note title (e.g. Project Architecture)" required>
+          <textarea id="noteBody" placeholder="Write or paste your note here — it will be vectorized immediately for RAG Q&A…" required></textarea>
+          <button type="submit" class="btn-primary" style="width:100%">Index Note into Vault</button>
+        </form>
+        <div id="noteStatus" class="panel-sub" style="margin-top:8px"></div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="panel-title">Ask Your Knowledge Vault</h2></div>
+        <form id="askForm" style="display:flex;gap:8px">
+          <input id="qInput" class="input" type="text" value="What city did Nikola Tesla move to in 1884 to work for Thomas Edison?">
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+        <div class="answer-box" id="ansBox">Searching knowledge vault…</div>
+        <div class="hit-list" id="hitList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">3D Second-Brain Knowledge Graph</h2>
+            <div class="panel-sub">Cyan beacon = query · Amber = retrieved passages</div>
+          </div>
+        </div>
+        <div class="three-stage" id="vault3d">
+          <div class="three-hud">
+            <span id="hover3d">Drag to orbit · Scroll to zoom</span>
+            <span>Three.js WebGL</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/vault.js"></script>
+</body>
+</html>

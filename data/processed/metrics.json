@@ -1,0 +1,7 @@
+{
+  "total_passages": 20963,
+  "vocab_size": 20000,
+  "svd_dims": 48,
+  "recall_at_5": 0.625,
+  "eval_questions": 200
+}
